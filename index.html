@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5f1">
+  <meta name="description" content="Route product feedback with an AI classifier that runs in your browser.">
+  <title>Signal Desk — Product feedback triage</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <span class="wordmark"><img src="./mark.svg" width="34" height="34" alt="">Signal Desk</span>
+      <span class="local"><span aria-hidden="true"></span>Runs in your browser</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Find the right queue<span>.</span></h1>
+      <p>Paste a piece of product feedback to get a suggested queue and a next step.</p>
+    </section>
+
+    <div class="workspace">
+      <form class="panel intake" id="triage" novalidate>
+        <div class="panel-heading">
+          <h2><label for="message">Incoming feedback</label></h2>
+          <button class="text-button" id="clear" type="button" disabled>Clear</button>
+        </div>
+        <textarea id="message" maxlength="1500" aria-describedby="input-help input-error" placeholder="Paste a customer message here…" required></textarea>
+        <div class="input-meta">
+          <span id="input-help">English · one message at a time</span>
+          <span id="count">0 / 1,500</span>
+        </div>
+        <p class="error" id="input-error" role="alert" hidden></p>
+        <button class="primary" id="classify" type="submit" disabled>
+          <span class="button-icon" aria-hidden="true">✦</span>
+          Suggest a queue
+        </button>
+        <p class="error" id="model-error" role="alert" hidden>Couldn’t load the model. <button class="text-button" id="retry" type="button">Retry</button></p>
+        <noscript><p class="error">Enable JavaScript to run the classifier.</p></noscript>
+        <div class="examples" aria-label="Try an example">
+          <span class="examples-label">Try an example</span>
+          <div class="chips">
+            <button type="button" data-example="bug">Broken export</button>
+            <button type="button" data-example="feature">Dark mode</button>
+            <button type="button" data-example="question">Invite a teammate</button>
+            <button type="button" data-example="feedback">New dashboard</button>
+          </div>
+        </div>
+      </form>
+
+      <section class="panel result" aria-labelledby="result-heading">
+        <div class="panel-heading">
+          <h2 id="result-heading">Routing suggestion</h2>
+          <button class="text-button copy" id="copy" type="button" hidden>Copy note</button>
+        </div>
+        <div class="empty" id="empty">
+          <div class="signal" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <p class="empty-title">Ready when you are</p>
+          <p>Your suggested queue and next step will appear here.</p>
+        </div>
+        <div class="answer" id="answer" hidden>
+          <div class="recommendation" id="recommendation">
+            <p class="destination" id="destination"></p>
+            <p id="next-step" class="next-step"></p>
+          </div>
+          <div class="scores-heading">
+            <h3>Model scores</h3>
+            <span>Relative match</span>
+          </div>
+          <ul class="scores" id="scores"></ul>
+        </div>
+        <p class="sr-only" id="announcement" role="status"></p>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>Feedback stays in this tab.</p>
+      <details>
+        <summary>How it works</summary>
+        <p>A text classifier trained on synthetic English product feedback scores four queues. Close scores or unfamiliar wording trigger manual review. Scores describe relative match. Review suggested routes before acting.</p>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>
